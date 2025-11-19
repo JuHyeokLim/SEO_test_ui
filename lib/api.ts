@@ -1,137 +1,7 @@
-import { KeywordsResponse, KeywordsParams, ApiError } from '@/types/api'
+import { KeywordsResponse, KeywordsParams, ApiError, ContentDiagnosisRequest, ContentDiagnosisResponse, ContentDiagnosisStartResponse, ContentDiagnosisStatusResponse, LLMLogsResponse, LLMLogsParams, LLMCallLog } from '@/types/api'
 
 // API 기본 URL 설정
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api'
-
-// 현재는 mock 데이터를 사용, 나중에 실제 API로 교체
-const MOCK_DATA = [
-  {
-    rank: 1,
-    keyword: "어쩔수가없다",
-    monthlySearch: "150만",
-    competition: "150만",
-    blogRatio: "150만",
-    relatedKeywords: ["KEY WORD", "KEY WORD"],
-    trendingKeywords: ["KEY WORD", "KEY WORD"],
-  },
-  {
-    rank: 1,
-    keyword: "어쩔수가없다",
-    monthlySearch: "150만",
-    competition: "150만",
-    blogRatio: "150만",
-    relatedKeywords: ["KEY WORD", "KEY WORD"],
-    trendingKeywords: ["KEY WORD", "KEY WORD"],
-  },
-  {
-    rank: 1,
-    keyword: "어쩔수가없다",
-    monthlySearch: "150만",
-    competition: "150만",
-    blogRatio: "150만",
-    relatedKeywords: ["KEY WORD", "KEY WORD"],
-    trendingKeywords: ["KEY WORD", "KEY WORD"],
-  },
-  {
-    rank: 1,
-    keyword: "어쩔수가없다",
-    monthlySearch: "150만",
-    competition: "150만",
-    blogRatio: "150만",
-    relatedKeywords: ["KEY WORD", "KEY WORD"],
-    trendingKeywords: ["KEY WORD", "KEY WORD"],
-  },
-  {
-    rank: 1,
-    keyword: "어쩔수가없다",
-    monthlySearch: "150만",
-    competition: "150만",
-    blogRatio: "150만",
-    relatedKeywords: ["KEY WORD", "KEY WORD"],
-    trendingKeywords: ["KEY WORD", "KEY WORD"],
-  },
-  /*{
-    rank: 2,
-    keyword: "화이팅",
-    monthlySearch: "120만",
-    competition: "120만",
-    blogRatio: "120만",
-    relatedKeywords: ["응원", "격려"],
-    trendingKeywords: ["힘내", "파이팅"],
-  },
-  {
-    rank: 3,
-    keyword: "오늘 날씨",
-    monthlySearch: "100만",
-    competition: "100만",
-    blogRatio: "100만",
-    relatedKeywords: ["기상청", "날씨예보"],
-    trendingKeywords: ["온도", "강수확률"],
-  },
-  {
-    rank: 4,
-    keyword: "주식",
-    monthlySearch: "90만",
-    competition: "90만",
-    blogRatio: "90만",
-    relatedKeywords: ["투자", "증권"],
-    trendingKeywords: ["코스피", "코스닥"],
-  },
-  {
-    rank: 5,
-    keyword: "부동산",
-    monthlySearch: "85만",
-    competition: "85만",
-    blogRatio: "85만",
-    relatedKeywords: ["아파트", "전세"],
-    trendingKeywords: ["매매", "임대"],
-  },
-  {
-    rank: 6,
-    keyword: "여행",
-    monthlySearch: "80만",
-    competition: "80만",
-    blogRatio: "80만",
-    relatedKeywords: ["관광", "휴가"],
-    trendingKeywords: ["해외여행", "국내여행"],
-  },
-  {
-    rank: 7,
-    keyword: "맛집",
-    monthlySearch: "75만",
-    competition: "75만",
-    blogRatio: "75만",
-    relatedKeywords: ["식당", "음식"],
-    trendingKeywords: ["카페", "디저트"],
-  },
-  {
-    rank: 8,
-    keyword: "영화",
-    monthlySearch: "70만",
-    competition: "70만",
-    blogRatio: "70만",
-    relatedKeywords: ["영화관", "예고편"],
-    trendingKeywords: ["드라마", "넷플릭스"],
-  },
-  {
-    rank: 9,
-    keyword: "운동",
-    monthlySearch: "65만",
-    competition: "65만",
-    blogRatio: "65만",
-    relatedKeywords: ["헬스장", "다이어트"],
-    trendingKeywords: ["요가", "필라테스"],
-  },
-  {
-    rank: 10,
-    keyword: "패션",
-    monthlySearch: "60만",
-    competition: "60만",
-    blogRatio: "60만",
-    relatedKeywords: ["옷", "스타일"],
-    trendingKeywords: ["쇼핑", "브랜드"],
-  },*/
-]
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1'
 
 /**
  * 실시간 인기 검색어 목록을 가져오는 함수
@@ -140,15 +10,10 @@ const MOCK_DATA = [
  */
 export async function fetchTrendingKeywords(params?: KeywordsParams): Promise<KeywordsResponse> {
   try {
-    // 현재는 mock 데이터 사용
-    // 실제 API 연결 시 아래 주석을 해제하고 mock 데이터 부분을 제거
-    /*
     const queryParams = new URLSearchParams()
     if (params?.limit) queryParams.append('limit', params.limit.toString())
-    if (params?.category) queryParams.append('category', params.category)
-    if (params?.timeRange) queryParams.append('timeRange', params.timeRange)
-
-    const response = await fetch(`${API_BASE_URL}/keywords/trending?${queryParams}`, {
+    
+    const response = await fetch(`${API_BASE_URL}/trending?${queryParams}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -161,17 +26,6 @@ export async function fetchTrendingKeywords(params?: KeywordsParams): Promise<Ke
 
     const data: KeywordsResponse = await response.json()
     return data
-    */
-
-    // Mock 데이터 반환
-    const limit = params?.limit || 20
-    const filteredData = MOCK_DATA.slice(0, limit)
-    
-    return {
-      data: filteredData,
-      total: MOCK_DATA.length,
-      lastUpdated: new Date().toISOString(),
-    }
   } catch (error) {
     console.error('Failed to fetch trending keywords:', error)
     throw new Error('인기 검색어를 불러오는데 실패했습니다.')
@@ -211,6 +65,88 @@ export async function fetchTrendingKeywords(params?: KeywordsParams): Promise<Ke
 //}
 
 /**
+ * 콘텐츠 진단을 시작하는 함수 (비동기)
+ * @param request 진단 요청 데이터 (URL 포함)
+ * @returns Promise<ContentDiagnosisStartResponse> Job ID 반환
+ */
+export async function startContentDiagnosis(request: ContentDiagnosisRequest): Promise<ContentDiagnosisStartResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/content-diagnosis`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(request),
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}))
+      throw new Error(errorData.detail || errorData.message || `HTTP error! status: ${response.status}`)
+    }
+
+    const data: ContentDiagnosisStartResponse = await response.json()
+    return data
+  } catch (error) {
+    console.error('Failed to start content diagnosis:', error)
+    throw error instanceof Error ? error : new Error('콘텐츠 진단을 시작하는데 실패했습니다.')
+  }
+}
+
+/**
+ * 콘텐츠 진단 상태를 조회하는 함수
+ * @param jobId Job ID
+ * @returns Promise<ContentDiagnosisStatusResponse>
+ */
+export async function getContentDiagnosisStatus(jobId: string): Promise<ContentDiagnosisStatusResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/content-diagnosis/status/${jobId}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}))
+      throw new Error(errorData.detail || errorData.message || `HTTP error! status: ${response.status}`)
+    }
+
+    const data: ContentDiagnosisStatusResponse = await response.json()
+    return data
+  } catch (error) {
+    console.error('Failed to get content diagnosis status:', error)
+    throw error instanceof Error ? error : new Error('콘텐츠 진단 상태를 조회하는데 실패했습니다.')
+  }
+}
+
+/**
+ * 콘텐츠 진단 결과를 조회하는 함수
+ * @param jobId Job ID
+ * @returns Promise<ContentDiagnosisResponse>
+ */
+export async function fetchContentDiagnosis(jobId: string): Promise<ContentDiagnosisResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/content-diagnosis/result/${jobId}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}))
+      throw new Error(errorData.detail || errorData.message || `HTTP error! status: ${response.status}`)
+    }
+
+    const data: ContentDiagnosisResponse = await response.json()
+    return data
+  } catch (error) {
+    console.error('Failed to fetch content diagnosis:', error)
+    throw error instanceof Error ? error : new Error('콘텐츠 진단 결과를 조회하는데 실패했습니다.')
+  }
+}
+
+/**
  * API 연결 상태를 확인하는 함수
  * @returns Promise<boolean>
  */
@@ -223,5 +159,77 @@ export async function checkApiHealth(): Promise<boolean> {
   } catch (error) {
     console.error('API health check failed:', error)
     return false
+  }
+}
+
+/**
+ * LLM 호출 로그 목록을 가져오는 함수
+ * @param params 로그 조회 파라미터
+ * @returns Promise<LLMLogsResponse>
+ */
+export async function fetchLLMLogs(params?: LLMLogsParams): Promise<LLMLogsResponse> {
+  try {
+    const queryParams = new URLSearchParams()
+    if (params?.job_id) queryParams.append('job_id', params.job_id)
+    if (params?.limit) queryParams.append('limit', params.limit.toString())
+    if (params?.llm_provider) queryParams.append('llm_provider', params.llm_provider)
+    if (params?.function_name) queryParams.append('function_name', params.function_name)
+    if (params?.error_only) queryParams.append('error_only', params.error_only.toString())
+
+    const url = `${API_BASE_URL}/admin/llm-logs?${queryParams}`
+    console.log('Fetching LLM logs from:', url)
+    
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+
+    if (!response.ok) {
+      const errorText = await response.text()
+      console.error('API Error Response:', errorText)
+      let errorMessage = `HTTP error! status: ${response.status}`
+      try {
+        const errorData = JSON.parse(errorText)
+        errorMessage = errorData.detail || errorData.message || errorMessage
+      } catch {
+        errorMessage = errorText || errorMessage
+      }
+      throw new Error(errorMessage)
+    }
+
+    const data: LLMLogsResponse = await response.json()
+    console.log('LLM logs fetched successfully:', data.total, 'logs')
+    return data
+  } catch (error) {
+    console.error('Failed to fetch LLM logs:', error)
+    throw error instanceof Error ? error : new Error('LLM 로그를 불러오는데 실패했습니다.')
+  }
+}
+
+/**
+ * 특정 LLM 호출 로그 상세 정보를 가져오는 함수
+ * @param logId 로그 ID
+ * @returns Promise<LLMCallLog>
+ */
+export async function fetchLLMLogDetail(logId: number): Promise<LLMCallLog> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/admin/llm-logs/${logId}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`)
+    }
+
+    const data: LLMCallLog = await response.json()
+    return data
+  } catch (error) {
+    console.error('Failed to fetch LLM log detail:', error)
+    throw new Error('LLM 로그 상세 정보를 불러오는데 실패했습니다.')
   }
 }

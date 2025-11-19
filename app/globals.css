@@ -133,6 +133,95 @@
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif !important;
     font-weight: 600 !important;
   }
+  
+  /* HTML 콘텐츠 영역의 제목 스타일 보정 */
+  #full-html-content h1,
+  #full-html-content h2,
+  #full-html-content h3,
+  #full-html-content h4,
+  #full-html-content h5,
+  #full-html-content h6 {
+    font-weight: 700 !important;
+  }
+  
+  #full-html-content h1 {
+    font-size: 1.5rem !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  #full-html-content h2 {
+    font-size: 1.25rem !important;
+    margin-top: 1.25rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  #full-html-content h3 {
+    font-size: 1.125rem !important;
+    margin-top: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  #full-html-content h4 {
+    font-size: 1rem !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  #full-html-content p {
+    margin-bottom: 0.75rem !important;
+    line-height: 1.75 !important;
+    font-weight: 400 !important;
+  }
+  
+  #full-html-content ul,
+  #full-html-content ol {
+    margin-left: 1.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  #full-html-content li {
+    margin-bottom: 0.25rem !important;
+    font-weight: 400 !important;
+  }
+  
+  #full-html-content strong {
+    font-weight: 700 !important;
+  }
+  
+  #full-html-content em {
+    font-style: italic !important;
+  }
+  
+  #full-html-content code {
+    background-color: rgb(243 244 246) !important;
+    padding: 0.125rem 0.25rem !important;
+    border-radius: 0.25rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+  }
+  
+  #full-html-content pre {
+    background-color: rgb(243 244 246) !important;
+    padding: 1rem !important;
+    border-radius: 0.25rem !important;
+    overflow-x: auto !important;
+    margin: 1rem 0 !important;
+  }
+  
+  #full-html-content blockquote {
+    border-left: 4px solid rgb(209 213 219) !important;
+    padding-left: 1rem !important;
+    font-style: italic !important;
+    margin: 1rem 0 !important;
+  }
+  
+  #full-html-content img {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 0.25rem !important;
+    margin: 1rem 0 !important;
+  }
 }
 
 /* Pretendard 폰트 클래스 */

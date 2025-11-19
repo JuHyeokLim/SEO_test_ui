@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { fetchTrendingKeywords } from "@/lib/api"
 import { KeywordData, KeywordsParams } from "@/types/api"
 import { useEffect, useState } from "react"
+import { Badge } from "@/components/ui/badge"
 
 export default function HomePage() {
   const [keywords, setKeywords] = useState<KeywordData[]>([])
@@ -15,14 +16,57 @@ export default function HomePage() {
   const [error, setError] = useState<string | null>(null)
   const [lastUpdated, setLastUpdated] = useState<string>("")
 
+  // 더미 데이터 생성 함수
+  const generateDummyKeywords = (): KeywordData[] => {
+    const dummyKeywords = [
+      "블로그 SEO 최적화", "무료 이미지 사이트", "티스토리 운영 가이드", "키워드 연구 방법",
+      "콘텐츠 마케팅 전략", "구글 검색 순위", "웹사이트 트래픽 증가", "소셜미디어 마케팅",
+      "이메일 마케팅", "인플루언서 마케팅", "디지털 마케팅", "온라인 비즈니스",
+      "전자상거래 플랫폼", "온라인 쇼핑몰", "드롭쉬핑", "부업 추천",
+      "재택근무", "프리랜서", "온라인 강의", "유튜브 운영"
+    ]
+    
+    return dummyKeywords.map((keyword, index) => ({
+      id: index + 1,
+      rank: index + 1,
+      keyword: keyword,
+      search_volume: Math.floor(Math.random() * 500000) + 10000,
+      publish_volume: Math.floor(Math.random() * 10000) + 100,
+      blog_saturation: Math.random() * 50 + 10,
+      related_keywords: [
+        keyword.split(' ')[0] + " 팁",
+        keyword.split(' ')[0] + " 방법",
+        keyword.split(' ')[0] + " 추천"
+      ],
+      trend_keywords: [
+        keyword + " 2024",
+        keyword + " 최신",
+        keyword + " 가이드"
+      ],
+      collected_at: new Date().toISOString()
+    }))
+  }
+
   // 인기 검색어 데이터 로드
   const loadKeywords = async (params?: KeywordsParams) => {
     try {
       setLoading(true)
       setError(null)
-      const response = await fetchTrendingKeywords(params)
-      setKeywords(response.data)
-      setLastUpdated(response.lastUpdated)
+      
+      // 더미 모드 활성화
+      const USE_DUMMY = process.env.NEXT_PUBLIC_USE_DUMMY === 'true' || true
+      
+      if (USE_DUMMY) {
+        // 더미 데이터 사용
+        await new Promise(resolve => setTimeout(resolve, 500)) // 로딩 시뮬레이션
+        const dummyData = generateDummyKeywords()
+        setKeywords(dummyData)
+        setLastUpdated(new Date().toISOString())
+      } else {
+        const response = await fetchTrendingKeywords(params)
+        setKeywords(response.data)
+        setLastUpdated(response.last_updated || new Date().toISOString())
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : '데이터를 불러오는데 실패했습니다.')
     } finally {
@@ -70,8 +114,13 @@ export default function HomePage() {
             <div>
               <h2 className="text-2xl font-bold mb-1" style={{ letterSpacing: '-0.5px' }}>실시간 인기 검색어</h2>
               <p className="text-sm text-muted-foreground">
-                2025.00.00 10시 기준
-                {/* {lastUpdated ? new Date(lastUpdated).toLocaleString('ko-KR') : '로딩 중...'} */}
+                {lastUpdated ? new Date(lastUpdated).toLocaleString('ko-KR', { 
+                  year: 'numeric', 
+                  month: '2-digit', 
+                  day: '2-digit', 
+                  hour: '2-digit', 
+                  minute: '2-digit'
+                }) + ' 기준' : '로딩 중...'}
               </p>
             </div>
             <div className="flex gap-2">
@@ -137,36 +186,50 @@ export default function HomePage() {
                 </TableHeader>
                 <TableBody>
                   {keywords.map((item, index) => (
-                    <TableRow key={index} className="hover:bg-muted/30 transition-colors">
+                    <TableRow key={item.id || index} className="hover:bg-muted/30 transition-colors">
                       <TableCell className="text-center font-medium">{item.rank}</TableCell>
                       <TableCell className="text-center font-medium">{item.keyword}</TableCell>
-                      <TableCell className="text-center">{item.monthlySearch}</TableCell>
-                      <TableCell className="text-center">{item.competition}</TableCell>
-                      <TableCell className="text-center">{item.blogRatio}</TableCell>
+                      <TableCell className="text-center">
+                        {item.search_volume ? `${item.search_volume.toLocaleString()}+` : 'N/A'}
+                      </TableCell>
+                      <TableCell className="text-center">
+                        {item.publish_volume ? `${item.publish_volume.toLocaleString()}건` : 'N/A'}
+                      </TableCell>
+                      <TableCell className="text-center">
+                        {item.blog_saturation ? `${item.blog_saturation.toFixed(1)}%` : 'N/A'}
+                      </TableCell>
                       <TableCell className="text-center">
                         <div className="flex gap-1 flex-wrap justify-center">
-                          {item.relatedKeywords.map((kw, i) => (
-                            <KeywordBadge 
-                              key={i} 
-                              variant="secondary"
-                              className="bg-[#d4f5f3] text-[#00ACA2] transition-colors"
-                            >
-                              {kw}
-                            </KeywordBadge>
-                          ))}
+                          {item.related_keywords && item.related_keywords.length > 0 ? (
+                            item.related_keywords.map((kw, i) => (
+                              <KeywordBadge 
+                                key={i} 
+                                variant="secondary"
+                                className="bg-[#d4f5f3] text-[#00ACA2] transition-colors"
+                              >
+                                {kw}
+                              </KeywordBadge>
+                            ))
+                          ) : (
+                            <span className="text-muted-foreground text-sm">-</span>
+                          )}
                         </div>
                       </TableCell>
                       <TableCell className="text-center">
                         <div className="flex gap-1 flex-wrap justify-center">
-                          {item.trendingKeywords.map((kw, i) => (
-                            <KeywordBadge
-                             key={i}
-                             variant="outline"
-                             className="bg-[#ede9fd] text-[#9d88eb] transition-colors"
-                            >
-                              {kw}
-                            </KeywordBadge>
-                          ))}
+                          {item.trend_keywords && item.trend_keywords.length > 0 ? (
+                            item.trend_keywords.map((kw, i) => (
+                              <KeywordBadge
+                               key={i}
+                               variant="outline"
+                               className="bg-[#ede9fd] text-[#9d88eb] transition-colors"
+                              >
+                                {kw}
+                              </KeywordBadge>
+                            ))
+                          ) : (
+                            <span className="text-muted-foreground text-sm">-</span>
+                          )}
                         </div>
                       </TableCell>
                     </TableRow>
